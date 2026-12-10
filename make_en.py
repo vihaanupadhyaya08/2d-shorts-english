@@ -412,11 +412,11 @@ def tag(x):
     t="".join(c for c in str(x.get("delivery","")) if c.isascii() and (c.isalpha() or c==" ")).strip()[:50]
     return "<"+t+">" if t else TAGS.get(x.get("mood"),"")
 
-def speak(lines,voice):
+def speak(lines,voice,style=""):
     import base64,io,wave
     model=os.environ.get("TTS_MODEL","gemini-3.8-flash-tts")
     r=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-      data=json.dumps({"contents":[{"parts":[{"text":" <long pause>\n\n".join(lines)}]}],"generationConfig":{"responseModalities":["AUDIO"],
+      data=json.dumps({"contents":[{"parts":[{"text":(style+": " if style else "")+"\n\n".join(lines)}]}],"generationConfig":{"responseModalities":["AUDIO"],
         "speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}).encode(),
       headers={"Content-Type":"application/json","x-goog-api-key":os.environ["GEMINI_API_KEY"]})
     raw=base64.b64decode(json.load(gemini_call(r))["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
@@ -441,11 +441,20 @@ def split(lengths,names):
     for name,a,b in zip(names,cuts,cuts[1:]):
         run("ffmpeg","-y","-loglevel","error","-i","out/voice.wav","-ss",str(a),"-to",str(b),name)
 
+STYLES=["Say in a calm, hushed, eerie storyteller voice, slow and low",
+ "Say in a tense storyteller voice, quiet and quickening, like holding your breath",
+ "Say in a cold, shaken storyteller voice, slowing down on the very last line"]
 def gemini_voices(scenes,chars):
-    """A single storyteller reads the whole story in one request."""
-    speak([tag(x)+" "+x["text"] for x in scenes],os.environ.get("TTS_VOICE","Charon"))
-    split([len(x["text"]) for x in scenes],[f"out/{n}.wav" for n in range(len(scenes))])
-    print("Voice: one narrator")
+    """The narrator reads the story in three chunks. A short spoken-style instruction (never read aloud) sets the mood of each chunk."""
+    import time
+    n=len(scenes); cuts=[0,round(n*.3),round(n*.7),n]
+    for k in range(3):
+        ids=list(range(cuts[k],cuts[k+1]))
+        if not ids: continue
+        if k: time.sleep(20)
+        speak([scenes[i]["text"] for i in ids],os.environ.get("TTS_VOICE","Charon"),STYLES[k])
+        split([len(scenes[i]["text"]) for i in ids],[f"out/{i}.wav" for i in ids])
+    print("Voice: one narrator, 3 moods")
 
 def backup_voice(x,chars,path):
     rate,pitch=EDGE.get(x.get("mood"),(0,0))
