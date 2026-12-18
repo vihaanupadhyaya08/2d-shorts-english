@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       background:
-        description: "Optional: force a background key or filename from backgrounds/ (e.g. office)"
+        description: "Optional: force a background key (e.g. office, gym, airport)"
         required: false
         default: ""
       hd:
@@ -45,8 +45,14 @@ jobs:
       - name: Install FFmpeg & Hindi/English fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva fontconfig
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva fontconfig unzip
           sudo fc-cache -fv
+
+      - name: Unzip custom backgrounds
+        run: |
+          if [ -f backgrounds.zip ]; then
+            unzip -o backgrounds.zip -d .
+          fi
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
