@@ -1,48 +1,37 @@
-name: Make & Schedule English Short (2d-shorts-english)
+name: English Stickman Short (Daily 3PM IST)
 
 on:
   schedule:
-    - cron: "30 3 * * *"  # 9:00 AM IST
-    - cron: "30 6 * * *"  # 12:00 PM IST
+    # 9:00 AM IST (03:30 UTC) and 12:00 PM IST (06:30 UTC)
+    - cron: "30 3 * * *"
+    - cron: "30 6 * * *"
   workflow_dispatch:
     inputs:
       story:
-        description: "English story idea (blank = Gemini invents one matching a background)"
+        description: "Optional story idea (leave blank for random Gemini comedy)"
         required: false
         default: ""
-      background:
-        description: "Optional: force a background key (e.g. office, gym, airport)"
+      force:
+        description: "Set true to bypass buffer limit"
         required: false
-        default: ""
-      hd:
-        description: "Export 1080x1920 Full HD?"
-        required: false
-        type: boolean
-        default: false
-      skip_upload:
-        description: "Render only without uploading?"
-        required: false
-        type: boolean
-        default: false
+        default: "false"
 
 permissions:
   contents: write
-
-concurrency:
-  group: 2d-shorts-english-schedule
-  cancel-in-progress: false
 
 jobs:
   render-and-schedule:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg & Hindi/English fonts
+      - name: Install FFmpeg, fonts & unzip
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva fontconfig unzip
@@ -52,60 +41,58 @@ jobs:
         run: |
           if [ -f backgrounds.zip ]; then
             unzip -o backgrounds.zip -d .
+            ls -la backgrounds/ || true
+          else
+            echo "No backgrounds.zip found; using existing backgrounds/ folder and built-in themes."
           fi
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
       - name: Check next scheduled slot
-        run: |
-          python upload_youtube.py \
-            --video 2d-shorts-english_9x16.mp4 \
-            --metadata 2d-shorts-english_9x16_metadata.json \
-            --state schedule_state.json \
-            --check-only
+        run: python upload_youtube.py --check-only --state schedule_state.json
 
       - name: Generate English Short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          FLAGS=""
-          if [ "${{ inputs.hd }}" = "true" ]; then FLAGS="$FLAGS --hd"; fi
-          if [ -n "${{ inputs.background }}" ]; then FLAGS="$FLAGS --background ${{ inputs.background }}"; fi
-          python ai_story_builder.py --story "${{ inputs.story }}" --lang en --out 2d-shorts-english_9x16.mp4 $FLAGS
+          python ai_story_builder.py \
+            --lang en \
+            --story "${{ github.event.inputs.story }}" \
+            --out output_short_en.mp4
 
       - name: Upload & schedule for 3:00 PM IST
-        if: inputs.skip_upload != true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
         run: |
           python upload_youtube.py \
-            --video 2d-shorts-english_9x16.mp4 \
-            --metadata 2d-shorts-english_9x16_metadata.json \
-            --thumbnail 2d-shorts-english_9x16_thumbnail.png \
-            --state schedule_state.json \
-            --max-buffer-days 0
+            --video output_short_en.mp4 \
+            --meta output_short_en_metadata.json \
+            --state schedule_state.json
 
       - name: Save updated schedule_state.json
-        if: inputs.skip_upload != true
         run: |
-          if ! git diff --quiet schedule_state.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet schedule_state.json; then
+            echo "No change to schedule_state.json"
+          else
             git add schedule_state.json
-            git commit -m "chore: update last scheduled English Short date [skip ci]"
+            git commit -m "chore: update schedule_state.json"
             git push
           fi
 
       - name: Upload artifact bundle
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 2d-shorts-english-bundle
+          name: english-short-${{ github.run_number }}
           path: |
-            2d-shorts-english_9x16.mp4
-            2d-shorts-english_9x16_thumbnail.png
-            2d-shorts-english_9x16_title_description.txt
-            2d-shorts-english_9x16_metadata.json
+            output_short_en.mp4
+            output_short_en_thumbnail.png
+            output_short_en_title_description.txt
+            output_short_en_metadata.json
             schedule_state.json
+          if-no-files-found: ignore
