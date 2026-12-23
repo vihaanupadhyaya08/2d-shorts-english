@@ -1,8 +1,8 @@
 {
-  "last_scheduled_date": "2026-12-25",
-  "last_video_id": "7VGmhvm0LQ0",
-  "last_publish_at_ist": "2026-12-25 15:00:00 IST",
-  "last_publish_at_utc": "2026-12-25T09:30:00Z",
+  "last_scheduled_date": "2026-12-26",
+  "last_video_id": "AceidmOb9G4",
+  "last_publish_at_ist": "2026-12-26 15:00:00 IST",
+  "last_publish_at_utc": "2026-12-26T09:30:00Z",
   "history": [
     {
       "date": "2026-12-22",
@@ -31,6 +31,13 @@
       "title": "First Day at the Gym Be Like...",
       "publish_at_ist": "2026-12-25 15:00:00 IST",
       "publish_at_utc": "2026-12-25T09:30:00Z"
+    },
+    {
+      "date": "2026-12-26",
+      "video_id": "AceidmOb9G4",
+      "title": "Never Ego Lift at the Gym! 🏋️‍♂️😂",
+      "publish_at_ist": "2026-12-26 15:00:00 IST",
+      "publish_at_utc": "2026-12-26T09:30:00Z"
     }
   ]
 }
