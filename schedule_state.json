@@ -1,8 +1,8 @@
 {
-  "last_scheduled_date": "2027-01-08",
-  "last_video_id": "XEjp45pCslE",
-  "last_publish_at_ist": "2027-01-08 15:00:00 IST",
-  "last_publish_at_utc": "2027-01-08T09:30:00Z",
+  "last_scheduled_date": "2027-01-09",
+  "last_video_id": "Y7iL3W1R4B4",
+  "last_publish_at_ist": "2027-01-09 15:00:00 IST",
+  "last_publish_at_utc": "2027-01-09T09:30:00Z",
   "history": [
     {
       "date": "2026-12-22",
@@ -129,6 +129,13 @@
       "title": "When Your Gym Bro Lifts Too Much Ego",
       "publish_at_ist": "2027-01-08 15:00:00 IST",
       "publish_at_utc": "2027-01-08T09:30:00Z"
+    },
+    {
+      "date": "2027-01-09",
+      "video_id": "Y7iL3W1R4B4",
+      "title": "When You Try To Show Off At The Gym 🏋️‍♂️",
+      "publish_at_ist": "2027-01-09 15:00:00 IST",
+      "publish_at_utc": "2027-01-09T09:30:00Z"
     }
   ]
 }
