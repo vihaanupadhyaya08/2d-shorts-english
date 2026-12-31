@@ -1,8 +1,8 @@
 {
-  "last_scheduled_date": "2027-01-10",
-  "last_video_id": "cKntpYj5_Ls",
-  "last_publish_at_ist": "2027-01-10 15:00:00 IST",
-  "last_publish_at_utc": "2027-01-10T09:30:00Z",
+  "last_scheduled_date": "2027-01-11",
+  "last_video_id": "vSjihuiBKUg",
+  "last_publish_at_ist": "2027-01-11 15:00:00 IST",
+  "last_publish_at_utc": "2027-01-11T09:30:00Z",
   "history": [
     {
       "date": "2026-12-22",
@@ -143,6 +143,13 @@
       "title": "When Gym Bros Lift Too Much Ego",
       "publish_at_ist": "2027-01-10 15:00:00 IST",
       "publish_at_utc": "2027-01-10T09:30:00Z"
+    },
+    {
+      "date": "2027-01-11",
+      "video_id": "vSjihuiBKUg",
+      "title": "First Day at the Gym Be Like...",
+      "publish_at_ist": "2027-01-11 15:00:00 IST",
+      "publish_at_utc": "2027-01-11T09:30:00Z"
     }
   ]
 }
