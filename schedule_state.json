@@ -1,8 +1,8 @@
 {
-  "last_scheduled_date": "2027-01-13",
-  "last_video_id": "w3YXTbwHAHA",
-  "last_publish_at_ist": "2027-01-13 15:00:00 IST",
-  "last_publish_at_utc": "2027-01-13T09:30:00Z",
+  "last_scheduled_date": "2027-01-14",
+  "last_video_id": "SfzNI3p_VAU",
+  "last_publish_at_ist": "2027-01-14 15:00:00 IST",
+  "last_publish_at_utc": "2027-01-14T09:30:00Z",
   "history": [
     {
       "date": "2026-12-22",
@@ -164,6 +164,13 @@
       "title": "When Gym Bros Lift Ego Instead of Weights!",
       "publish_at_ist": "2027-01-13 15:00:00 IST",
       "publish_at_utc": "2027-01-13T09:30:00Z"
+    },
+    {
+      "date": "2027-01-14",
+      "video_id": "SfzNI3p_VAU",
+      "title": "The Chai Debate: Milk vs Water",
+      "publish_at_ist": "2027-01-14 15:00:00 IST",
+      "publish_at_utc": "2027-01-14T09:30:00Z"
     }
   ]
 }
